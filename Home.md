@@ -67,6 +67,9 @@ Inventario completo, con el cableado requerido de cada uno: **[Inventario de pre
 6. **[Armar una sala](06-Armar-una-sala)** — paso a paso.
 7. **[Armar una arena de boss](07-Armar-una-arena-de-boss)** — paso a paso.
 8. **[Inventario de prefabs](08-Inventario-de-Prefabs)** — tabla completa.
+9. **[Flow de escenas](09-Flow-de-Escenas)** — `SceneFlow`, boots, cadena y Build Settings.
+10. **[Menú principal](10-Menu-Principal)** — cinemática, gamepad, Options y Credits.
+11. **[Publicar en itch.io](11-Publicar-en-itch)** — workflow, secretos y butler.
 
 ---
 
