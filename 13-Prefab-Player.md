@@ -73,12 +73,12 @@ Se pierden al salir de Play Mode. Sirven para encontrar el valor, no para guarda
 El **único** lugar de los números de gameplay. Un asset por perfil. Si mañana hay dos personajes, son dos `PlayerParams`.
 
 #### Locomoción y salto
-| Campo | Default | Qué controla |
+| Campo | Valor actual | Qué controla |
 |---|---|---|
 | `walkSpeed` | 6.0 | Velocidad de caminata (m/s, fija en la zona de walk). |
 | `runSpeed` | 9.0 | Velocidad de carrera (m/s, fija). |
-| `jumpVelocity` | 8.0 | Velocidad de despegue (**no** altura: apex = v²/2g). |
-| `gravity` | −20 | Gravedad en el aire. |
+| `jumpVelocity` | 10.0 | Velocidad de despegue (**no** altura: apex = v²/2g). |
+| `gravity` | −25 | Gravedad en el aire. |
 | `walkInputThreshold` | 0.2 | Debajo de esto = idle. |
 | `runInputThreshold` | 0.4 | Hasta esto = walk; arriba = run. |
 | `fallGravityMultiplier` | 2.2 | Gravedad extra al caer (snap down). |
@@ -86,16 +86,16 @@ El **único** lugar de los números de gameplay. Un asset por perfil. Si mañana
 | `maxFallSpeed` | −25 | Caída máxima. |
 
 #### Timing de salto
-| Campo | Default | Qué controla |
+| Campo | Valor actual | Qué controla |
 |---|---|---|
 | `jumpBuffer` | 0.15 | Cuánto dura un salto bufferizado en el aire. |
 | `coyoteTime` | 0.12 | Gracia para saltar después de dejar el suelo. |
 | `jumpLockout` | 0.33 | **Fallback** del lockout de aterrizaje. El valor vivo se deriva del clip. |
-| `landingClipSpeed` | 2.0 | **Tiene que coincidir** con el `m_Speed` del estado Landing en `Leena.controller`. |
+| `landingClipSpeed` | 4.0 | **Tiene que coincidir** con el `m_Speed` del estado Landing en `Leena.controller`. |
 | `jumpLockoutExtra` | 0.1 | Asentamiento extra sobre el clip de landing. |
 
 #### Retiming de clips (temporal)
-| Campo | Default | Qué controla |
+| Campo | Valor actual | Qué controla |
 |---|---|---|
 | `jumpStartSpeed` | 8.2 | Velocidad del estado JumpStart. |
 | `flipMidAirSpeed` | 3.5 | Velocidad de FlipMidAir. |
@@ -107,9 +107,9 @@ El **único** lugar de los números de gameplay. Un asset por perfil. Si mañana
 > Estos multiplicadores existen porque los clips **todavía no están retimeados a x1**. Cuando los animadores los entreguen, van a 1 y el código no cambia.
 
 #### Combate
-| Campo | Default | Qué controla |
+| Campo | Valor actual | Qué controla |
 |---|---|---|
-| `attackSpeedScale` | 1.0 | Cadencia (también en F1). |
+| `attackSpeedScale` | 1.5 | Cadencia (también en F1). **Hoy el asset está a 1.5x**: los ataques van 50% más rápido que lo autoriado. |
 | `attackReachScale` | 1.0 | Alcance (también en F1). |
 | `hitstopScale` | 1.0 | Hitstop (también en F1). |
 | `cancelStartScale` | 1.0 | Inicio de ventana de cancel (también en F1). |
@@ -117,15 +117,15 @@ El **único** lugar de los números de gameplay. Un asset por perfil. Si mañana
 | `directionFlickWindow` | 0.22 | Cuánto hay que **mantener** una dirección para que cuente como variante. Un flick elige Forward/Side/Back; caminar con el stick usa el combo neutral. |
 
 #### Feel
-| Campo | Default | Qué controla |
+| Campo | Valor actual | Qué controla |
 |---|---|---|
 | `accelTime` | 0.08 | Tiempo a velocidad máxima. |
 | `decelTime` | 0.10 | Tiempo en frenar. |
 | `airControlFactor` | 0.66 | Control aéreo (0-1). |
-| `turnSpeed` | 720 | Giro visual (grados/s). |
+| `turnSpeed` | 1500 | Giro visual (grados/s). |
 
 #### Grounding y muros
-| Campo | Default | Qué controla |
+| Campo | Valor actual | Qué controla |
 |---|---|---|
 | `groundRayOffset` | 0.4 | Radio de los 4 rayos de suelo. |
 | `groundNormalMinDot` | 0.7 | Normal mínima para contar como suelo (hasta 45°). |
@@ -140,20 +140,20 @@ El **único** lugar de los números de gameplay. Un asset por perfil. Si mañana
 | `wallReleaseHop` / `wallReleaseThreshold` | 3.0 / −0.5 | Soltar la pared con abajo. |
 
 #### Ledge (mantle)
-| Campo | Default | Qué controla |
+| Campo | Valor actual | Qué controla |
 |---|---|---|
-| `gripDepth` | 1.1 | Cuánto cuelga por debajo del borde. |
-| `hangGripHeight` / `hangBandSize` | 0.5 / 0.6·0.3·0.6 | Banda de manos: el borde tiene que tocar **esto**, no el cuerpo. |
+| `gripDepth` | 0.6 | Cuánto cuelga por debajo del borde. |
+| `hangGripHeight` / `hangBandSize` | 0.4 / 1.2·0.3·0.7 | Banda de manos: el borde tiene que tocar **esto**, no el cuerpo. |
 | `autoMantle` | false | true = sube solo; false = colgar + salto. |
-| `mantleDuration` | 0.3 | Duración del warp de subida. |
-| `mantleStepForward` | 0.8 | Paso adelante al terminar (limpia el trigger). |
+| `mantleDuration` | 0.4 | Duración del warp de subida. |
+| `mantleStepForward` | 1.0 | Paso adelante al terminar (limpia el trigger). |
 | `mantleArcRadius` | 1.5 | Bulge del arco, en múltiplos del radio del cuerpo. |
 
 ### 3. En `PlayerStance` — bloqueo y estilos
 
 Se edita en el inspector del prefab, no en un asset:
 
-| Campo | Default | Qué controla |
+| Campo | Valor actual | Qué controla |
 |---|---|---|
 | `initialStance` | Mantis | Estilo al arrancar. |
 | `blockSpeedMultiplier` | 0.35 | Velocidad mientras bloquea (el "slow strafe"). |
@@ -191,6 +191,8 @@ Archivo: `Input/Player.inputactions`. El wrapper `PlayerInput.cs` **se regenera 
 
 ## Gotchas
 
+- **Los defaults del script NO son los del asset.** `PlayerParams.cs` trae `jumpVelocity 8`, `gravity −20`, `landingClipSpeed 2`, `attackSpeedScale 1` y `turnSpeed 720`; el asset entregado tiene **10, −25, 4, 1.5 y 1500**. Si creás un `PlayerParams` nuevo desde el menú, arranca con los defaults del script: **duplicá el asset**, no lo crees de cero.
+- `attackSpeedScale` está en **1.5** en el asset: los combos ya van 50% más rápido que lo autoriado, además del retiming de los clips. Es la primera perilla a mover si "las combos están muy rápidas".
 - `landingClipSpeed` **tiene que coincidir** con el `m_Speed` del estado Landing en `Leena.controller`, o el lockout deriva mal.
 - Los `*ClipSpeed` son **temporales**. Si un clip se retimea, el multiplicador va a 1 — no se borra el campo.
 - `PlayerMotor`, `PlayerCombat` y `PlayerStance` crean **cada uno** su `new PlayerInput()`. Funciona, pero es deuda: consolidar en un servicio compartido está pendiente.
