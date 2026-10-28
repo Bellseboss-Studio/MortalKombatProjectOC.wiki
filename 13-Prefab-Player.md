@@ -160,7 +160,12 @@ Se edita en el inspector del prefab, no en un asset:
 | `blockDamageMultiplier` | 0.2 | Daño recibido bloqueando (−80%). |
 | `allowStanceSwitch` | on | **Gate.** Apagado, el cambio de estilo se ignora. |
 | `allowBlock` | on | **Gate.** Apagado, el bloqueo se ignora por completo. |
+| `allowDashParry` | on | **Gate.** Apagado, el dash no consume golpes (solo conserva los iframes). |
+| `tarkatanaDashDistanceMultiplier` | 1.35 | Cuánto más lejos llega el dash en Tarkatana. |
 | `mantisTint` / `tarkatanaTint` / `blockTint` | azul / naranja / celeste | Tinte de **debug**, no es el VFX final. |
+| `parryTint` / `parryFlashSeconds` | blanco / 0.18 | Flash al parar un golpe. |
+
+**El dash cambia por estilo**: en **Mantis** es un *parry* (corto, con frames defensivos que anulan el golpe); en **Tarkatana** es un *lunge* (35% más lejos, **sin** frames defensivos — su defensa es el agarre). Sin `PlayerStance` (la V1), el dash queda exactamente como lo autoriado.
 
 Los gates existen para poder apagar un sistema sin quitar el componente — útil para comparar sensaciones.
 
