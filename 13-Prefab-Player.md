@@ -161,11 +161,25 @@ Se edita en el inspector del prefab, no en un asset:
 | `allowStanceSwitch` | on | **Gate.** Apagado, el cambio de estilo se ignora. |
 | `allowBlock` | on | **Gate.** Apagado, el bloqueo se ignora por completo. |
 | `allowDashParry` | on | **Gate.** Apagado, el dash no consume golpes (solo conserva los iframes). |
-| `tarkatanaDashDistanceMultiplier` | 1.35 | Cuánto más lejos llega el dash en Tarkatana. |
+| `parryWindowSeconds` | 0.15 | Duración de la ventana de parry en Mantis (y de la plantada). |
+| `tarkatanaDashDistanceMultiplier` | 1.35 | Cuánto más lejos llega el lunge en Tarkatana. |
 | `mantisTint` / `tarkatanaTint` / `blockTint` | azul / naranja / celeste | Tinte de **debug**, no es el VFX final. |
 | `parryTint` / `parryFlashSeconds` | blanco / 0.18 | Flash al parar un golpe. |
 
-**El dash cambia por estilo**: en **Mantis** es un *parry* (corto, con frames defensivos que anulan el golpe); en **Tarkatana** es un *lunge* (35% más lejos, **sin** frames defensivos — su defensa es el agarre). Sin `PlayerStance` (la V1), el dash queda exactamente como lo autoriado.
+**El dash cambia por estilo** — mismo botón, verbos opuestos:
+
+| | Mantis | Tarkatana |
+|---|---|---|
+| Qué hace | **Se planta y espera** | **Se lanza hacia adelante** |
+| Distancia | 0 m | ×1.35 del valor base |
+| Ventana | 0.15 s | sin frames defensivos |
+| Si entra un golpe | **PARRY**: anula el daño y deja al enemigo en stagger | lo come |
+
+> El parry **no te mueve**: apretar el botón en Mantis te clava en el lugar. Si el golpe entra, el enemigo queda expuesto y podés contraatacar; si no, comés el golpe y el cooldown ya se gastó.
+
+Sin `PlayerStance` (la V1), el dash queda exactamente como lo autoriado.
+
+**Limitación conocida:** el stagger del atacante se busca por sonda (el hurt path solo lleva la dirección del empuje, no la referencia del atacante). En 1v1 es exacto; en multitud puede stunear al más cercano. Se resuelve pasando un parámetro `source` cuando se refactorice el hurt path.
 
 Los gates existen para poder apagar un sistema sin quitar el componente — útil para comparar sensaciones.
 
