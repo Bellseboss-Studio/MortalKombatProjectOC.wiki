@@ -72,6 +72,7 @@ Inventario completo, con el cableado requerido de cada uno: **[Inventario de pre
 11. **[Publicar en itch.io](11-Publicar-en-itch)** — workflow, secretos y butler.
 12. **[Roadmap y diseño de combate](12-Roadmap)** — estado vivo del diseño, qué falta decidir y en qué orden implementarlo.
 13. **[Prefab del jugador y sus parámetros](13-Prefab-Player)** — componentes, `PlayerParams` campo por campo, tuning en vivo con F1, input y versionado V1/actual.
+14. **[Épica: gramática de combos](14-Epica-Combos)** — alcance cerrado, tareas, slices y criterios de cierre de la próxima épica.
 
 ---
 
