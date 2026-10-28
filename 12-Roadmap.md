@@ -227,29 +227,38 @@ Workflow: pitido placeholder → gameplay → el sound designer genera sobre lo 
 
 ## Orden de implementación
 
-### Semana 1 — el cimiento
-1. **Mapa de input único** (bloquea todo lo demás).
-2. Menú PC/Android: la UI del menú es legacy y no pasa por el Input System.
-3. **Logger de inputs** en consola debug.
-4. Cerrar el leak del combo buffer.
+### Ya hecho (se adelantó por impacto)
+- ✅ Input único + menú PC/Android (Pointer + Joystick + cursor automático).
+- ✅ Acciones `Block` / `Grab` / `StanceSwitch` y wrapper regenerado.
+- ✅ Cambio de estilo + **dash dual** (parry plantado / lunge incancelable).
+- ✅ **Bloqueo + medidor de guardia + guard break** (lectura por tinte, sin HUD).
+- ✅ **Agarre + lanzamiento** (aim por cono, solve balístico, targets de puzzle).
+- ✅ **Desarme** (Mantis) y **rugido** (Tarkatana) en el mismo botón.
+- ✅ `Player_v1.prefab` congelado + contrato de gating.
 
-> **Empezá por el mapa de input.** No es lo más divertido, pero bloquea bloqueo, agarre, cambio de estilo y parry.
+> Estos bloques eran baratos y de alto impacto, así que se hicieron antes que el pacing. El kit del jugador está **completo**.
 
-### Semana 2 — la personalidad
-5. Cambio de estilo + **dash dual** (parry / lunge).
-6. Pedir `FLIP_TRANSITION` y `REMATE` (lead time largo).
+### Lo que falta, en orden
 
-### Semana 3 — el peso
-7. Retiming de clips (hoy a 6-7x con hitstop de 40ms).
-8. Hitstop diferenciado + camera shake (Cinemachine Impulse).
-9. Landing recovery + targeting honesto.
+**1. Gramática de combos + matriz por estilo** ← el hueco más grande
+- Hoy en código sigue el sistema viejo: continuación única por paso, ventanas de ~107 ms y `attackSpeedScale = 1.5` encima de clips retimeados 6-7x.
+- Falta implementar las 7 reglas ya diseñadas (ver *La gramática de combos* más arriba) y **escribir la matriz N×N por estilo**.
+- Es la queja más fuerte del demo ("los combos no se sienten naturales") y **es donde vive la personalidad**: Mantis y Tarkatana tienen que encadenar distinto.
 
-### Semana 4 — el piso
-10. Bloqueo + medidor de guardia.
-11. Tokens de ataque (1-2 enemigos a la vez).
-12. Arena 1 jugable: Bobs + Gordo.
+**2. Pacing y peso**
+- Retiming de clips, hitstop diferenciado, camera shake (Cinemachine Impulse), landing recovery, targeting honesto.
+- El tuning en vivo ya existe: **F3 → F5/F6** y los sliders de `DebugWindow` (`attackSpeedScale`, `attackReachScale`, `hitstopScale`, `cancelStartScale`, `maxTargetsOverride`).
 
-**Si la semana 4 no entra, el demo igual sirve**: semanas 1-3 ya dan personalidad.
+**3. Presión enemiga**
+- Tokens de ataque (1-2 atacan a la vez) + arquetipos.
+- Sin esto, el bloqueo, el parry y el rugido no tienen contra qué lucirse, y **Tarkatana queda estrictamente mejor** porque no paga por no tener defensa.
+- Incluye: estado `Thrown` real (hoy el enemigo lanzado sigue ejecutando su IA).
+
+**4. Compostura + flip**
+- El medidor de presión de contención y el estado salvaje. El rugido de Tarkatana ya es su andamio.
+
+**5. Logger de inputs**
+- Herramienta de medición para el tester y para tunear el feel.
 
 ---
 
