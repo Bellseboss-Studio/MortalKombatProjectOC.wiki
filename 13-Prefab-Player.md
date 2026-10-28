@@ -177,6 +177,18 @@ Se edita en el inspector del prefab, no en un asset:
 
 > El parry **no te mueve**: apretar el botón en Mantis te clava en el lugar. Si el golpe entra, el enemigo queda expuesto y podés contraatacar; si no, comés el golpe y el cooldown ya se gastó.
 
+> El lunge **no se puede cancelar** — ni con ataque ni con salto. Es un compromiso, y cancelarlo se siente como un dash débil.
+
+> El lunge **ignora el rango del aim-assist**: elige al enemigo más cercano dentro del cono sin importar la distancia, y la distancia del dash **se estira hasta llegar** (tope en `maxLungeDistance`), a velocidad constante. Un lunge que se queda corto se ve cansado.
+
+Tunables del lunge (en `PlayerDash`, no en `PlayerStance`):
+
+| Campo | Default | Qué controla |
+|---|---|---|
+| `maxLungeDistance` | 10 | Tope de alcance del lunge. |
+| `lungeSpeed` | 14 | Velocidad de viaje; la duración se estira con la distancia. |
+| `lungeStopOffset` | 1.0 | A cuántos metros del enemigo frena (no te metés adentro). |
+
 Sin `PlayerStance` (la V1), el dash queda exactamente como lo autoriado.
 
 **Limitación conocida:** el stagger del atacante se busca por sonda (el hurt path solo lleva la dirección del empuje, no la referencia del atacante). En 1v1 es exacto; en multitud puede stunear al más cercano. Se resuelve pasando un parámetro `source` cuando se refactorice el hurt path.
